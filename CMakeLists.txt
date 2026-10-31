@@ -1,5 +1,8 @@
 cmake_minimum_required(VERSION 3.5.0)
 
+cmake_policy(SET CMP0091 NEW)
+set(MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+
 set(CMAKE_GENERATOR_PLATFORM x64)
 
 project(custom_drop_fxrs
@@ -33,8 +36,6 @@ FetchContent_MakeAvailable(elden-x yaml-cpp)
 
 add_library(custom_drop_fxrs SHARED
   src/dllmain.cpp)
-set_property(TARGET custom_drop_fxrs PROPERTY
-  MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 
 target_include_directories(custom_drop_fxrs PRIVATE src)
 
